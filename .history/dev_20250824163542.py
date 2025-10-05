@@ -1,0 +1,20 @@
+from app.data_loader import fetch_prices
+from app.metrics import calculate_percent_return
+from app.heap_utils import rank_stocks_by_percent_return
+from app.calculate_volatility import calculate_volatility
+
+
+score_map = {}
+k = 5
+
+top_k_stocks = rank_stocks_by_percent_return(score_map, k)
+
+print("Top-k stocks by percent return:")
+for score, ticker in top_k_stocks:
+    print(f"{ticker}: {score:.2f}%")
+
+ticker = AAPL
+prices = fetch_prices(ticker)
+
+vol_of_Apple = calculate_volatility(prices)
+print(f"Volatility of Apple: {vol_of_Apple:.4f}%")
